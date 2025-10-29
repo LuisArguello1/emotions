@@ -60,7 +60,8 @@ THIRD_PARTY_APPS = [
 
 # Aplicaciones locales
 LOCAL_APPS = [
-    'apps.security'
+    'apps.security',
+    'apps.emotions'
 ]
 
 #Apps solo para DEBUG, y no para produccion
@@ -100,6 +101,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'django.template.context_processors.media', 
                 #Context procesors para contexto global en el sistema
                 'apps.security.context_processors.global_user_context',
                 'apps.security.context_processors.system_config_context',
@@ -188,25 +190,6 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 LOGIN_URL = '/signin/'
 LOGIN_REDIRECT_URL = '/security/'
 
-# Configuracion de guardado de la imagenes y videos en azure
-# STORAGES = {
-#     "default": {
-#         "BACKEND": "storages.backends.azure_storage.AzureStorage",
-#         "OPTIONS": {
-#             'timeout': 20,
-#             'expiration_secs':500,
-#         },
-#     },
-#     "staticfiles": {
-#         "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage",
-#     },
-# }
-
-#Variables de entorno para azure
-# AZURE_CONTAINER=env('AZURE_CONTAINER')
-# AZURE_ACCOUNT_NAME=env('AZURE_ACCOUNT_NAME')
-# AZURE_ACCOUNT_KEY=env('AZURE_ACCOUNT_KEY')
-
 #Configuración de envío de correos
 # Para producción (descomentar y configurar en .env)
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
@@ -216,23 +199,3 @@ EMAIL_HOST_USER = env('EMAIL_HOST_USER')
 EMAIL_HOST_PASSWORD = env('EMAIL_HOST_PASSWORD')
 EMAIL_USE_TLS = env.bool('EMAIL_USE_TLS', default=True)
 DEFAULT_FROM_EMAIL = env('DEFAULT_FROM_EMAIL')
-
-#Configuracion para personalizacion de errores para produccion
-# LOGGING = {
-#     'version': 1,
-#     'disable_existing_loggers': False,
-#     'handlers': {
-#         'file': {
-#             'level': 'ERROR',
-#             'class': 'logging.FileHandler',
-#             'filename': BASE_DIR / 'errores.log', 
-#         },
-#     },
-#     'loggers': {
-#         'django': {
-#             'handlers': ['file'],
-#             'level': 'ERROR',
-#             'propagate': True,
-#         },
-#     },
-# }

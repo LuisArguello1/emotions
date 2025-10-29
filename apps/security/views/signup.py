@@ -16,7 +16,7 @@ class SignupView(View):
     def dispatch(self, request, *args, **kwargs):
         # Redirigir a dashboard si el usuario ya está autenticado
         if request.user.is_authenticated:
-            return redirect('security:dashboard')
+            return redirect('emotions:dashboard')
         return super().dispatch(request, *args, **kwargs)
     
     def get(self, request):
@@ -54,7 +54,7 @@ class SignupView(View):
             
             # Mostrar mensaje de bienvenida en el dashboard
             request.session['show_welcome'] = True
-            return redirect('security:dashboard')
+            return redirect('emotions:dashboard')
         
         # Si el formulario no es válido, volvemos a mostrarlo con errores
         return render(request, 'registration/signup.html', {

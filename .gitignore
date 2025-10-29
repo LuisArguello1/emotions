@@ -1,12 +1,9 @@
-# Ignora el archivo de variables de entorno
-.env
 
 # Ignora el archivo de logs de errores
 errores.log
 
 # Ignora la carpeta de entorno virtual (ajusta el nombre si tu venv se llama diferente)
 venv/
-env/
 
 # Ignora archivos de migraciones compilados
 *.pyc

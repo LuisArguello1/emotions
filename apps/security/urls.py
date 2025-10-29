@@ -85,7 +85,7 @@ from apps.security.views.password_reset import (
 app_name="security"
 
 urlpatterns = [
-    path("", DashboardView.as_view(), name="dashboard"),
+    path("dashboard_admin", DashboardView.as_view(), name="dashboard"),
 
     #Autenticación de usuario
     path('signin/', signin, name='signin'),

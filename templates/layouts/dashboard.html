@@ -31,20 +31,5 @@
         </div>
     </div>
 
-    <!-- Prueba de buttons -->
-    {% include "components/button.html" with btn_type="crear" id="btn-crear" title="crear" %}
-    {% include "components/button.html" with btn_type="editar" id="btn-editar" title="editar" %}
-    {% include "components/button.html" with btn_type="detalles" id="btn-detalles" title="detalles" %}
-    {% include "components/button.html" with btn_type="buscar" id="btn-buscar" title="buscar" %}
-    {% include "components/button.html" with btn_type="recargar" id="btn-recargar" title="recargar" %}
-    
-
-    <!-- Prueba de barra de busqueda -->
-    {% include "components/searchbar.html" with action="#" name="q" placeholder="Buscar usuario..." id="buscador-usuarios" value=request.GET.busqueda %}
-
-    <!-- Prueba de buttons personalizado para abrir modal -->
-    {% include "components/button.html" with label="Prueba Modal" type="button" classes="btn-open-modal" icon="fa fa-window-restore" id="open_modal" %}
-
-
 </div>
 {% endblock %}

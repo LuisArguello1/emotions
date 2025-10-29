@@ -71,7 +71,7 @@ def signin(request):
                 # Guardar variable en sesión para mostrar el mensaje en el dashboard
                 
                 request.session['show_welcome'] = True
-                return redirect("security:dashboard")
+                return redirect("emotions:dashboard")
             else:
                 return render(request, "registration/login.html", {
                     "form": form,

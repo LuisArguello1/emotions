@@ -29,6 +29,7 @@ urlpatterns = [
     path("signout/", signout, name="signout"),
     
     path('security/', include(('apps.security.urls', 'security'), namespace='security')),
+    path('emotions/', include(('apps.emotions.urls', 'emotions'), namespace='emotions')),
 ]
 
 if settings.DEBUG:
